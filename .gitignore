@@ -1,0 +1,12 @@
+backend/shiftly.db*
+backend/*.db*
+backend/.data/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+.tools/
+.env
+.env.*
+!.env.example
+*.log
