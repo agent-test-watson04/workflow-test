@@ -1,0 +1,2 @@
+loanly:
+  jwt-secret: ${LOANLY_JWT_SECRET:local-demo-only-change-this-secret-before-deployment-2026}
