@@ -1,0 +1,10 @@
+# Local data and build outputs
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
+coverage.out
+/seatly
