@@ -1,0 +1,20 @@
+server:
+  port: 8080
+spring:
+  profiles:
+    default: demo
+  datasource:
+    url: ${LOANLY_DB_URL:jdbc:h2:file:./data/loanly;DB_CLOSE_ON_EXIT=FALSE}
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+loanly:
+  jwt-secret: ${LOANLY_JWT_SECRET:}

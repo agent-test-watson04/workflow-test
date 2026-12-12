@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -z "${JAVA_HOME:-}" ]; then
+  JAVA=$(command -v java || true)
+  if [ -z "$JAVA" ]; then echo 'Java 21 is required (set JAVA_HOME)' >&2; exit 1; fi
+else
+  JAVA="$JAVA_HOME/bin/java"
+fi
+WRAPPER="$ROOT/.mvn/wrapper/maven-wrapper.jar"
+if [ ! -f "$WRAPPER" ]; then
+  echo 'Downloading Maven wrapper from Maven Central' >&2
+  curl --fail --location --silent --show-error https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.3.4/maven-wrapper-3.3.4.jar --output "$WRAPPER"
+fi
+exec "$JAVA" -Dmaven.multiModuleProjectDirectory="$ROOT" -classpath "$WRAPPER" org.apache.maven.wrapper.MavenWrapperMain "$@"
