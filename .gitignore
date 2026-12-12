@@ -1,0 +1,12 @@
+seatly.db
+seatly.db-*
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
+coverage.out
+*.test
+/seatly
